@@ -1,0 +1,45 @@
+<!--
+  Template Supabase Auth: MAGIC_LINK
+  Se dispara cuando un usuario YA EXISTENTE pide acceso por enlace (o cuando
+  invitas a alguien que ya tiene cuenta).
+
+  Subject sugerido:  🔓 Tu enlace de acceso a Mi Campo
+-->
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#f7f2e8;padding:24px 12px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+  <tr><td align="center">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="560" style="max-width:560px;width:100%;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(15,34,6,.08)">
+
+      <tr><td style="background:linear-gradient(135deg,#92400e,#b45309);padding:28px 28px 22px;color:#fff;text-align:center">
+        <div style="font-size:38px;line-height:1;margin-bottom:8px">🔓</div>
+        <h1 style="margin:0;font-size:22px;font-weight:700">Tu enlace de acceso</h1>
+        <p style="margin:6px 0 0;font-size:14px;color:rgba(255,255,255,.85)">Mi Campo · Gestión agrícola</p>
+      </td></tr>
+
+      <tr><td style="padding:28px 30px 18px;color:#1a2e0f;line-height:1.6;font-size:15px">
+        <p style="margin:0 0 14px">Hola,</p>
+        <p style="margin:0 0 18px">
+          Aquí tienes tu enlace para entrar a <strong>Mi Campo</strong>{{ if .Data.invited_by }} — <strong>{{ .Data.invited_by }}</strong> te ha invitado{{ end }}:
+        </p>
+
+        <p style="margin:0 0 22px;text-align:center">
+          <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:linear-gradient(135deg,#92400e,#b45309);color:#fff;padding:13px 32px;border-radius:11px;text-decoration:none;font-weight:700;font-size:15px;box-shadow:0 3px 10px rgba(146,64,14,.25)">
+            🔓 Entrar a Mi Campo →
+          </a>
+        </p>
+
+        <p style="margin:18px 0 8px;font-size:13px;color:#475569">O introduce este código manualmente:</p>
+        <div style="background:#fef3c7;border:1px dashed #fcd34d;border-radius:12px;padding:18px;text-align:center;font-size:30px;font-weight:700;letter-spacing:8px;color:#92400e;font-family:'Courier New',monospace">{{ .Token }}</div>
+
+        <p style="margin:18px 0 0;font-size:13px;color:#64748b">Caduca en <strong>1 hora</strong>. Si no fuiste tú quien lo pidió, ignora este correo.</p>
+      </td></tr>
+
+      <tr><td style="padding:18px 30px 26px;border-top:1px solid #f1f5f9;color:#94a3b8;font-size:12px;line-height:1.6">
+        <p style="margin:0">
+          <strong style="color:#1a5c0e">Mi Campo</strong> · Gestión agrícola con IA ·
+          <a href="https://www.micampoconia.com" style="color:#1a5c0e;text-decoration:none">micampoconia.com</a>
+        </p>
+      </td></tr>
+
+    </table>
+  </td></tr>
+</table>

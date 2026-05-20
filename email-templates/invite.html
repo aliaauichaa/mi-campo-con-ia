@@ -1,0 +1,36 @@
+<!--
+  Template Supabase Auth: INVITE (Admin invite via auth.admin.inviteUserByEmail)
+  Se usa cuando llamamos a la Edge Function invite-user. Permite reinvitar al mismo
+  email cuantas veces sea. El usuario crea su propia contraseña al hacer click.
+
+  Variables: {{ .ConfirmationURL }}, {{ .Email }}, {{ .Data.invited_by }}, {{ .Data.invited_name }}, {{ .Data.invited_role }}
+
+  Subject sugerido: Te han invitado a Mi Campo
+-->
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#f7f2e8;padding:24px 12px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+  <tr><td align="center">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="560" style="max-width:560px;width:100%;background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(15,34,6,.08)">
+      <tr><td style="padding:36px 30px 22px;text-align:center;border-bottom:1px solid #eef2e8">
+        <h1 style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:34px;font-weight:700;letter-spacing:-.5px;color:#0f2206">Mi Campo</h1>
+        <p style="margin:8px 0 0;font-size:14px;color:#64748b;font-style:italic">Gestión agrícola inteligente con IA</p>
+      </td></tr>
+      <tr><td style="padding:26px 30px 4px;color:#1a2e0f;line-height:1.6;font-size:15px">
+        <p style="margin:0 0 10px;font-size:18px;font-weight:700;color:#0f2206">¡Tienes una invitación{{ if .Data.invited_name }}, {{ .Data.invited_name }}{{ end }}!</p>
+        <p style="margin:0;font-size:14px;color:#475569">
+          {{ if .Data.invited_by }}<strong>{{ .Data.invited_by }}</strong> te ha invitado{{ else }}Te han invitado{{ end }} a unirte a <strong>Mi Campo</strong> para gestionar la finca: gastos, ventas, jornadas, riegos, cosechas y mucho más.
+        </p>
+      </td></tr>
+      <tr><td style="padding:22px 30px 4px;text-align:center">
+        <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:linear-gradient(135deg,#1a5c0e,#2d8a1c);color:#ffffff;padding:14px 38px;border-radius:11px;text-decoration:none;font-weight:700;font-size:16px;box-shadow:0 4px 14px rgba(26,92,14,.28);letter-spacing:.2px">Activar mi cuenta →</a>
+      </td></tr>
+      <tr><td style="padding:14px 30px 22px;text-align:center">
+        <p style="margin:0;font-size:13px;color:#64748b;line-height:1.5">Al pulsar el botón crearás tu propia contraseña.<br/>El enlace caduca en 7 días.</p>
+      </td></tr>
+      <tr><td style="padding:18px 30px 26px;border-top:1px solid #eef2e8;color:#94a3b8;font-size:11.5px;line-height:1.6;text-align:center">
+        <p style="margin:0 0 4px;color:#1a5c0e;font-weight:700">Mi Campo</p>
+        <p style="margin:0">Gestión agrícola con IA · <a href="https://www.micampoconia.com" style="color:#1a5c0e;text-decoration:none">micampoconia.com</a></p>
+        <p style="margin:6px 0 0;color:#cbd5e1">Si no esperabas este correo, puedes ignorarlo.</p>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
