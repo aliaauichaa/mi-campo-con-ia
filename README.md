@@ -2,7 +2,8 @@
 
 Smart agriculture management web app (**PWA**) for farms — centralises field data, IoT sensor readings and **AI-assisted recommendations**.
 
-**Live:** https://www.micampoconia.com
+**Live:** https://www.micampoconia.com  
+**Instagram:** [@micampoconia](https://www.instagram.com/micampoconia/) — 1,500+ followers
 
 ## What it does
 
